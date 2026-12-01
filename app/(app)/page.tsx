@@ -26,9 +26,11 @@ async function Home() {
     <>
       <PageHeader title={`Bienvenido/a de nuevo, ${first}`} description="Vista con datos de ejemplo." />
       {claims.kind === "operator" ? <OperatorDashboard /> : <AdminDashboard today={today} />}
-      <Suspense fallback={<Skeleton variant="pill" />}>
-        <TodayRequests />
-      </Suspense>
+      {claims.kind !== "superadmin" && (
+        <Suspense fallback={<Skeleton variant="pill" />}>
+          <TodayRequests />
+        </Suspense>
+      )}
       <Suspense fallback={<Skeleton variant="pill" />}>
         <LatestNotifications />
       </Suspense>
