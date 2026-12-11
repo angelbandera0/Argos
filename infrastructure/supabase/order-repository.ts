@@ -66,6 +66,7 @@ export function makeOrderRepository(supabase: SupabaseClient): OrderRepository {
         })),
         p_currency: cmd.currencyId ?? null,
         p_note: cmd.note ?? null,
+        p_company: cmd.companyId,
       }),
 
     async assignBuyer(orderId, buyerId) {

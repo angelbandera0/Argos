@@ -21,7 +21,7 @@ export function makeCreateOrder(deps: OrderDeps) {
       return { productId: l.productId, dest: l.dest, storeId: l.storeId, qty: l.qty, unit: normalizeName(l.unit), content: l.content, assignmentId: l.assignmentId, plan: l.plan };
     });
     const note = input.note === undefined ? "" : normalizeName(input.note);
-    return deps.orders.create({ currencyId: input.currencyId, note: note || undefined, lines });
+    return deps.orders.create({ companyId: scope.companyId, currencyId: input.currencyId, note: note || undefined, lines });
   };
 }
 

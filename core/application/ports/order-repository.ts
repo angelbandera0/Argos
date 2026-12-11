@@ -47,6 +47,7 @@ export interface OrderEvent {
 }
 
 export interface CreateOrderCommand {
+  companyId: string;
   currencyId?: string;
   note?: string;
   lines: { productId: string; dest: OrderDest; storeId?: string; qty: number; unit: string; content: number; assignmentId?: string; plan?: StorePart[] }[];
