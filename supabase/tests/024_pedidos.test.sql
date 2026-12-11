@@ -95,11 +95,11 @@ select is((select count(*)::int from pedido_lotes), 3, 'one lot per warehouse li
 select is((select sum(remaining) from lots where product_id = '00000000-0000-0000-0000-0000000000e1'), 900.000, 'only the received quantity enters the stock');
 select is((select unit_cost from lot_costs c join pedido_lotes pl on pl.lot_id = c.lot_id where pl.line_id = '00000000-0000-0000-0000-0000000b0001'), 50.000000, 'R-16b: the lot carries the reported unit cost');
 select is((select remaining from lots l join locations lc on lc.id = l.location_id where lc.store_id = '00000000-0000-0000-0000-0000000000f2'), 8.000, 'CA-07: each store receives its share');
-select is((select spent::text || '/' || shortage_value::text || '/' || status from pedido_costos pc join pedidos p on p.id = pc.order_id), '560.00/56.00/fulfilled', 'R-17: spent and valued shortage are stored');
+select is((select spent::text || '/' || shortage_value::text || '/' || status from pedido_costos pc join pedidos p on p.id = pc.order_id where p.id = '00000000-0000-0000-0000-0000000a0001'), '560.00/56.00/fulfilled', 'R-17: spent and valued shortage are stored');
 select is((select count(*)::int from notifications where module = 'orders' and operation = 'fulfilled' and recipient_id = (select v from ctx where k = 's1')) + (select count(*)::int from notifications where operation = 'shortage_detected' and recipient_id = (select v from ctx where k = 'ana')), 2, 'buyer notified of fulfillment and admin of the shortage');
 
 select tests.authenticate_as((select v from ctx where k = 'ana'));
-select is((select leftover from pedido_costos), -60.00, 'R-11b: the leftover is stored (negative = exceeded)');
+select is((select leftover from pedido_costos where order_id = '00000000-0000-0000-0000-0000000a0001'), -60.00, 'R-11b: the leftover is stored (negative = exceeded)');
 select lives_ok($$select public.adjust_pedido('00000000-0000-0000-0000-0000000a0001', 'conteo erroneo', jsonb_build_array(jsonb_build_object('lot_id', (select lot_id from pedido_lotes where line_id = '00000000-0000-0000-0000-0000000b0001'), 'delta', -1)))$$, 'CA-08: a linked adjustment corrects a fulfilled order');
 select is((select count(*)::int from stock_movements m join pedido_ajustes a on a.id = m.document_id where m.document_type = 'pedido_ajuste'), 1, 'the adjustment generates a linked movement');
 select tests.clear_auth();
