@@ -19,16 +19,19 @@ export function OrderBuilder({
   stores,
   products,
   buyers,
+  currencyCode,
 }: {
   initial: DraftLine[];
   stores: { id: string; name: string }[];
   products: SelectOption[];
   buyers: SelectOption[];
+  currencyCode: string;
 }) {
   const [state, action, pending] = useActionState<OrderActionState, FormData>(createOrderAction, {});
   const [lines, setLines] = useState(initial);
   const [buyerId, setBuyerId] = useState("");
   const [productId, setProductId] = useState("");
+  const [amount, setAmount] = useState("");
   const patch = (key: string, p: Partial<DraftLine>) => setLines(lines.map((l) => (l.key === key ? { ...l, ...p } : l)));
   const add = () => {
     const p = products.find((o) => o.value === productId);
@@ -39,7 +42,7 @@ export function OrderBuilder({
   const issues = lines.map(lineIssue);
   const complete = lines.length > 0 && issues.every((i) => i === null);
   const { general, stores: perStore } = breakdownByStore(lines);
-  const payload = JSON.stringify({ buyerId, lines: lines.map(toWire) });
+  const payload = JSON.stringify({ buyerId, amountGiven: amount === "" ? undefined : Number(amount), lines: lines.map(toWire) });
 
   return (
     <FormShell
@@ -76,9 +79,12 @@ export function OrderBuilder({
       }
     >
       <input type="hidden" name="payload" value={payload} />
-      <Card>
+      <Card className="stack">
         <Field label="Comprador" htmlFor="buyer" optional hint="Solo quienes tienen el permiso de realizar compras.">
           <Select id="buyer" name="buyer" options={[{ value: "", label: "Sin asignar" }, ...buyers]} value={buyerId} onValueChange={(v) => setBuyerId(v ?? "")} />
+        </Field>
+        <Field label={`Monto entregado${currencyCode ? ` (${currencyCode})` : ""}`} htmlFor="amount" optional hint="Dinero que se le da al comprador; con él se calcula el sobrante.">
+          <Input id="amount" type="number" inputMode="decimal" min={0} step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} />
         </Field>
       </Card>
       {lines.map((l, i) => (

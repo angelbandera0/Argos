@@ -11,17 +11,18 @@ type Ctx = { companyId?: string };
 export function makeCreateOrder(deps: OrderDeps) {
   return async (
     actor: Actor,
-    input: Ctx & { currencyId?: string; note?: string; lines: (LineInput & { productId: string; assignmentId?: string })[] },
+    input: Ctx & { currencyId?: string; note?: string; amountGiven?: number; lines: (LineInput & { productId: string; assignmentId?: string })[] },
   ): Promise<string> => {
     const scope = await resolveOrderScope(deps, actor, input);
     requireOrderSpecial(scope, "build_orders");
     if (input.lines.length === 0) throw new RuleViolation("EMPTY_ORDER");
+    if (input.amountGiven !== undefined && input.amountGiven < 0) throw new RuleViolation("INVALID_QUANTITY");
     const lines = input.lines.map((l) => {
       validateOrderLine(l);
       return { productId: l.productId, dest: l.dest, storeId: l.storeId, qty: l.qty, unit: normalizeName(l.unit), content: l.content, assignmentId: l.assignmentId, plan: l.plan };
     });
     const note = input.note === undefined ? "" : normalizeName(input.note);
-    return deps.orders.create({ companyId: scope.companyId, currencyId: input.currencyId, note: note || undefined, lines });
+    return deps.orders.create({ companyId: scope.companyId, amountGiven: input.amountGiven, currencyId: input.currencyId, note: note || undefined, lines });
   };
 }
 

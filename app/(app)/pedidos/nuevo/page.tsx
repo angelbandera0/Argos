@@ -28,12 +28,14 @@ async function BuilderContent() {
     makeCatalog(supabase).listProducts(actor, { companyId, onlyActive: true }).catch(() => []),
     makeUserRepository(supabase).listForCompany(companyId).catch(() => []),
   ]);
+  const currency = await supabase.from("currencies").select("code").eq("company_id", companyId).eq("is_default", true).is("deleted_at", null).maybeSingle();
   const repo = makeOrderRepository(supabase);
   const eligible = await Promise.all(profiles.filter((p) => p.status === "active").map(async (p) => ((await repo.isEligibleBuyer(companyId, p.id)) ? p : null)));
   const groups = groupBag(bag);
   const units = Object.fromEntries(await Promise.all(groups.map(async (g) => [g.productId, await stock.getProductStockConfig(actor, { productId: g.productId }).then((c) => c.baseUnit as string, () => "")] as const)));
   return (
     <OrderBuilder
+      currencyCode={currency.data?.code ?? ""}
       initial={draftFromBag(groups, units)}
       stores={locations.filter((l) => l.kind === "store" && l.storeId).map((l) => ({ id: l.storeId as string, name: l.name }))}
       products={products.map((p) => ({ value: p.id, label: p.name }))}
