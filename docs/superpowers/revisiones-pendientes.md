@@ -270,3 +270,18 @@ Se hace al terminar todo el proyecto, no por tarea.
 
 - ~~T29: el ocultado de costos en el historial es solo por sanitizado en aplicación (sanitize.ts); la RLS de audit_log sigue permitiendo leer el JSON completo por consulta directa. Considerar sanitizado en origen. No se ejecutó test:int.~~ RESUELTO (L2): vista audit_history + select por columnas; pgTAP 029.
 - L2: grants de M1 revocados parcialmente; ver informes/l2-auditoria-grants.md (dudas de delete\/update en companies, profiles, roles, sites, stores, user_stores; residuos de datos hacen fallar 023-026).
+
+## Prueba del flujo del Módulo 2 (2026-12-11)
+
+- Revisión de seguridad pendiente: `create_pedido` (recibe compañía y monto), tabla `pedido_linea_asignaciones`, `app.link_bag` / `app.settle_bag` y las vistas de bolsa y estado de solicitud.
+- Los roles de prueba Almacenero y Jefe de Tienda no pueden armar ni revisar pedidos (REQ-013 los espera).
+- «Armar pedido» y «Bolsa por comprar» aparecen aunque falte el permiso.
+- El detalle de solicitud muestra como «Atendido» también lo que solo está por comprar.
+- El diálogo «Atender» propone trasladar, con la cantidad anterior, aunque el almacén tenga 0.
+- El inicio del operador muestra datos de ejemplo.
+- «Elige tu tienda» mostró «Sesión hasta las» con la hora actual (Jefe y Almacenero).
+- Armar pedido: tiendas con el mismo nombre no se distinguen.
+- El Comprador no ve el código de divisa («Costo unitario (—)») ni su nombre en la columna Comprador.
+- Aviso de Base UI en las pestañas del pedido (Tabs no controlado cuyo valor por defecto cambia).
+- Las pruebas pgTAP deben filtrar por sus propios datos: la base cloud tiene datos reales (corregidas 023, 024 y 025).
+- No se ejecutó `test:int`.
