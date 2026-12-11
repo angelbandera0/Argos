@@ -1,4 +1,4 @@
-select plan(4);
+select plan(5);
 
 create temp table ctx (k text primary key, v uuid);
 grant all on ctx to public;
@@ -24,6 +24,8 @@ select is((select company_id from pedidos where id = (select v from ctx where k 
 select is((select count(*)::int from pedido_lineas where order_id = (select v from ctx where k = 'o1')), 1, 'with its line');
 select is((select currency_id from pedidos where id = (select v from ctx where k = 'o1')), '00000000-0000-0000-0000-0000000000cc'::uuid, 'and the default currency of the company');
 select throws_ok($$select public.create_pedido('[{"product_id":"00000000-0000-0000-0000-0000000000e1","dest":"warehouse","qty":5,"unit":"Saco","content":100}]', null, null, '00000000-0000-0000-0000-0000000000b2')$$, '42501', 'FORBIDDEN', 'cannot order for a company you do not manage');
+insert into ctx values ('o2', public.create_pedido('[{"product_id":"00000000-0000-0000-0000-0000000000e1","dest":"warehouse","qty":1,"unit":"Saco","content":100}]', null, null, '00000000-0000-0000-0000-0000000000c3', 500));
+select is((select amount_given from pedido_costos where order_id = (select v from ctx where k = 'o2')), 500.00, 'stores the amount handed to the buyer');
 select tests.clear_auth();
 
 select * from finish();

@@ -87,6 +87,7 @@ export const breakdownByStore = (lines: DraftLine[]): { general: number; stores:
 
 export const payloadSchema = z.object({
   buyerId: z.string(),
+  amountGiven: z.number().nonnegative().optional(),
   lines: z
     .array(
       z.object({

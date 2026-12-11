@@ -9,6 +9,7 @@ import { draftFromLine } from "@/components/orders/purchase-logic";
 import { PurchasePanel } from "@/components/orders/purchase-panel";
 import type { CostLot } from "@/components/stock/cost-adjust-dialog";
 import { PageHeader } from "@/components/ui/page-header";
+import { SpendSummary } from "@/components/ui/spend-summary";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Tabs } from "@/components/ui/tabs";
 import { ViewState } from "@/components/ui/view-state";
@@ -81,7 +82,12 @@ async function OrderContent({ params }: { params: PageProps<"/pedidos/[id]">["pa
     canReview && {
       value: "revision",
       label: "Revisión",
-      content: <ReviewPanel orderId={order.id} lines={order.lines} stores={stores} currency={currency} showCosts={order.spent !== undefined} />,
+      content: (
+        <div className="stack">
+          {order.amountGiven != null && order.spent != null && <SpendSummary delivered={order.amountGiven} spent={order.spent} currency={currency} products={[]} />}
+          <ReviewPanel orderId={order.id} lines={order.lines} stores={stores} currency={currency} showCosts={order.spent !== undefined} />
+        </div>
+      ),
     },
     {
       value: "detalle",

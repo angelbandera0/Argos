@@ -128,6 +128,7 @@ export const schemas = {
     companyId: id.optional(),
     currencyId: id.optional(),
     note: z.string().optional(),
+    amountGiven: z.number().optional(),
     lines: z.array(
       z.object({
         productId: id,

@@ -25,7 +25,7 @@ export async function createOrderAction(_: OrderActionState, f: FormData): Promi
     const lines = await Promise.all(
       parsed.data.lines.map(async (l) => commandLine(l, (await stock.getProductStockConfig(actor, { productId: l.productId })).baseUnit)),
     );
-    id = await orders.createOrder(actor, { companyId, lines });
+    id = await orders.createOrder(actor, { companyId, lines, amountGiven: parsed.data.amountGiven });
     if (parsed.data.buyerId) await orders.assignBuyer(actor, { companyId, orderId: id, buyerId: parsed.data.buyerId });
   } catch (e) {
     if (e instanceof Forbidden) return { error: "No tienes permiso para armar pedidos." };
