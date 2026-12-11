@@ -69,7 +69,7 @@ select tests.authenticate_as((select v from ctx where k = 'w1'), 'aal2', '000000
 select ok(public.attend_request_line('00000000-0000-0000-0000-0000000000a9', 'fulfilled', 6) is not null, 'partial transfer of what is available');
 select tests.clear_auth();
 select is((select sum(remaining) from lots l join locations lc on lc.id = l.location_id where lc.store_id = '00000000-0000-0000-0000-0000000000f1'), 6.000, 'the store receives the stock');
-select is((select count(*)::int from stock_movements where document_type = 'solicitud_asignacion' and document_id in (select id from solicitud_asignaciones)), 2, 'movements reference the assignment');
+select is((select count(*)::int from stock_movements where document_type = 'solicitud_asignacion' and document_id in (select id from solicitud_asignaciones where company_id = '00000000-0000-0000-0000-0000000000a1')), 2, 'movements reference the assignment');
 select tests.authenticate_as((select v from ctx where k = 'w1'), 'aal2', '00000000-0000-0000-0000-0000000005e3');
 select is((select status from solicitud_linea_estado where line_id = '00000000-0000-0000-0000-0000000000a9'), 'in_progress', 'line in progress');
 select ok(public.attend_request_line('00000000-0000-0000-0000-0000000000a9', 'to_buy', 4) is not null, 'the rest goes to buy');
@@ -79,6 +79,6 @@ select throws_ok($$select public.attend_request_line('00000000-0000-0000-0000-00
 select ok(public.attend_request_line('00000000-0000-0000-0000-0000000000a8', 'rejected', 5, 'sin presupuesto') is not null, 'reject with reason');
 select tests.clear_auth();
 select is((select count(*)::int from notifications where module = 'requests' and operation in ('handled', 'rejected') and recipient_id = (select v from ctx where k = 's1')), 3, 'the store is notified');
-select is((select status from solicitud_estado), 'to_buy', 'derived request status');
+select is((select status from solicitud_estado where request_id = '00000000-0000-0000-0000-0000000000b1'), 'to_buy', 'derived request status');
 
 select finish();

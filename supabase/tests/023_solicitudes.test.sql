@@ -83,13 +83,13 @@ select tests.clear_auth();
 
 insert into solicitud_asignaciones (company_id, line_id, kind, qty_base, reason) 
 select company_id, id, 'fulfilled', 120, null from solicitud_lineas where product_id = '00000000-0000-0000-0000-0000000000e1';
-select is((select status from solicitud_estado), 'in_progress', 'partial assignment keeps it in progress');
+select is((select status from solicitud_estado where request_id = (select v from ctx where k = 'r1')), 'in_progress', 'partial assignment keeps it in progress');
 insert into solicitud_asignaciones (company_id, line_id, kind, qty_base)
 select company_id, id, 'to_buy', 80 from solicitud_lineas where product_id = '00000000-0000-0000-0000-0000000000e1';
 select throws_ok($$insert into solicitud_asignaciones (company_id, line_id, kind, qty_base) select company_id, id, 'pending', 1 from solicitud_lineas where product_id = '00000000-0000-0000-0000-0000000000e1'$$, 'P0001', 'ASSIGNMENT_EXCEEDS_LINE', 'assignments cannot exceed the line');
 insert into solicitud_asignaciones (company_id, line_id, kind, qty_base, reason)
 select company_id, id, 'rejected', 5, 'sin presupuesto' from solicitud_lineas where product_id = '00000000-0000-0000-0000-0000000000e2';
-select is((select status from solicitud_estado), 'to_buy', 'to_buy outranks the rest once all lines are decided');
-select is((select qty_base from bolsa_por_comprar), 80.000, 'the buy bag sums to_buy assignments');
+select is((select status from solicitud_estado where request_id = (select v from ctx where k = 'r1')), 'to_buy', 'to_buy outranks the rest once all lines are decided');
+select is((select qty_base from bolsa_por_comprar where company_id = '00000000-0000-0000-0000-0000000000a1'), 80.000, 'the buy bag sums to_buy assignments');
 
 select * from finish();
