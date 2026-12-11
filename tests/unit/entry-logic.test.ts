@@ -72,12 +72,12 @@ describe("flujo presentación > cantidad > contenido", () => {
   });
   it("resumen presentación", () => {
     expect(entrySummary(false, "25", "saco", "10", "lb", "lb")).toBe("25 sacos × 10 lb = 250 lb");
-    expect(entrySummary(false, "10", "saco", "25", "kg", "lb")).toBe("10 sacos × 25 kg = 250 kg = 551,160 lb");
+    expect(entrySummary(false, "10", "saco", "25", "kg", "lb")).toBe("10 sacos × 25 kg = 250 kg = 551,16 lb");
     expect(entrySummary(false, "", "saco", "25", "kg", "lb")).toBe("");
     expect(entrySummary(false, "5", "saco", "", "kg", "lb")).toBe("");
   });
   it("resumen granel", () => {
-    expect(entrySummary(true, "12", "", "", "kg", "lb")).toBe("12 kg = 26,455 lb");
+    expect(entrySummary(true, "12", "", "", "kg", "lb")).toBe("12 kg = 26,46 lb");
     expect(entrySummary(true, "12", "", "", "lb", "lb")).toBe("");
   });
   it("unidad base por defecto y familia compatible", () => {

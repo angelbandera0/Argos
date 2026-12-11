@@ -24,7 +24,7 @@ export const configErrorMessage = (code?: string) => (code && ERROR_MESSAGES[cod
 /** clearMinimum stores 0: 0 and null both mean "no minimum". */
 export const hasMinimum = (minimum: number | null) => !!minimum && minimum > 0;
 
-export const contentLabel = (content: number, baseUnit: string) => `${new Intl.NumberFormat("es", { maximumFractionDigits: 3 }).format(content)} ${baseUnit === "l" ? "L" : baseUnit}`;
+export const contentLabel = (content: number, baseUnit: string) => `${new Intl.NumberFormat("es", { maximumFractionDigits: 2 }).format(content)} ${baseUnit === "l" ? "L" : baseUnit}`;
 
 export const BASE_UNIT_LOCKED_TEXT = ERROR_MESSAGES.BASE_UNIT_LOCKED;
 

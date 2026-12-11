@@ -95,7 +95,7 @@ export const transferErrorMessage = (code?: string) => (code && ERRORS[code]) ||
 
 export type MoveUnitOption = { value: string; label: string; factor: number; kind?: "presentation" | "movement" };
 
-const plainNum = (n: number) => new Intl.NumberFormat("es", { maximumFractionDigits: 3 }).format(n);
+const plainNum = (n: number) => new Intl.NumberFormat("es", { maximumFractionDigits: 2 }).format(n);
 const unitName = (u: string) => (u === "l" ? "L" : u);
 
 /** What a quantity can be moved in: the base unit, presentations, movement units and the rest of the base unit's family. */

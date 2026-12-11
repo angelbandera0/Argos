@@ -14,6 +14,7 @@ Una tienda pide productos; el almacén surte lo que tiene; lo que falta se compr
 - **R-06 [U]** Quien tiene permiso de armar pedidos (almacenero, administrador) crea un pedido **con líneas de la bolsa** y, si procede, **líneas de entrega directa** (p. ej. pan). Un pedido normalmente es del día, pero no se genera solo: se arma a voluntad. Puede haber varios abiertos.
 - **R-07 [U]** El pedido se **asigna a un comprador** (usuario de la compañía con permiso de realizar compras) y lleva **divisa y monto entregado** (01).
 - **R-08 [U]** Cada línea: producto, **cantidad pedida** (presentación de compra, 03·S-03) y destino: **almacén general** o **tienda**. En las de entrega directa se puede **desglosar por tienda** (20 a la A, 15 a la B) o dejar **general** (total; el reparto se hace al recibir).
+- **R-08b [U]** Lo que un pedido incluye sale de la bolsa y queda enlazado a las solicitudes que lo pidieron (primero la más antigua). Al confirmar cuenta solo lo **recibido**: la solicitud pasa a `surtida` cuando se cubre lo pedido y lo que falte vuelve a la bolsa. Un pedido cancelado devuelve todo.
 - **R-09 [P]** Estados del pedido: `borrador` → `abierto` (asignado) → `en revisión` → `cumplido`; también `devuelto` y `cancelado`.
 
 ## 3. Compra

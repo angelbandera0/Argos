@@ -23,7 +23,7 @@ describe("logic", () => {
     expect(coverage(20, 12).state).toBe("full");
     expect(coverage(8, 20)).toEqual({ state: "part", ratio: 0.4 });
     expect(coverage(0, 5).state).toBe("none");
-    expect(coverageLabel(coverage(8, 20), 8, "lb")).toBe("Cubre 8,000 lb");
+    expect(coverageLabel(coverage(8, 20), 8, "lb")).toBe("Cubre 8,00 lb");
   });
   it("decisions summary", () => {
     expect(decisionsSummary({ transfers: 3, purchases: 1, rejections: 1 })).toBe("5 decisiones listas · 3 traslados · 1 por comprar · 1 rechazo");

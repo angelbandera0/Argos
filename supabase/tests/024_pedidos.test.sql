@@ -91,7 +91,7 @@ select throws_ok($$select public.adjust_pedido('00000000-0000-0000-0000-0000000a
 select tests.clear_auth();
 
 select is((select status from pedidos where id = '00000000-0000-0000-0000-0000000a0001'), 'fulfilled', 'the order is fulfilled');
-select is((select count(*)::int from pedido_lotes), 3, 'one lot per warehouse line and per store of the split');
+select is((select count(*)::int from pedido_lotes where order_id = '00000000-0000-0000-0000-0000000a0001'), 3, 'one lot per warehouse line and per store of the split');
 select is((select sum(remaining) from lots where product_id = '00000000-0000-0000-0000-0000000000e1'), 900.000, 'only the received quantity enters the stock');
 select is((select unit_cost from lot_costs c join pedido_lotes pl on pl.lot_id = c.lot_id where pl.line_id = '00000000-0000-0000-0000-0000000b0001'), 50.000000, 'R-16b: the lot carries the reported unit cost');
 select is((select remaining from lots l join locations lc on lc.id = l.location_id where lc.store_id = '00000000-0000-0000-0000-0000000000f2'), 8.000, 'CA-07: each store receives its share');
