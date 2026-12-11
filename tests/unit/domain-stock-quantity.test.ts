@@ -41,9 +41,9 @@ describe("Qty", () => {
     expect(isZero(qty(0))).toBe(true);
   });
   it("format es", () => {
-    expect(format(qty(125))).toBe("125,000");
-    expect(format(qty(125000))).toBe("125.000,000");
-    expect(format(qty(0.2))).toBe("0,200");
+    expect(format(qty(125))).toBe("125,00");
+    expect(format(qty(125000))).toBe("125.000,00");
+    expect(format(qty(0.2))).toBe("0,20");
   });
 });
 

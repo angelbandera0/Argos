@@ -11,7 +11,7 @@ export function toBase(qty: number, factor: number, unit: BaseUnit) {
 }
 
 export function formatQty(value: number, unit: BaseUnit) {
-  const d = DECIMALS[unit];
+  const d = Math.min(DECIMALS[unit], 2);
   const n = new Intl.NumberFormat("es", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }).format(value);
   return `${n} ${unit}`;
 }

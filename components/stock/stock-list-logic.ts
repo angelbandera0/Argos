@@ -30,7 +30,7 @@ export function stockListQuery(f: Partial<StockFilters>): string {
 const NO_DECIMALS: Unit[] = ["g", "ml", "u"];
 
 export function formatStockQty(value: number, unit: Unit) {
-  const d = NO_DECIMALS.includes(unit) ? 0 : 3;
+  const d = NO_DECIMALS.includes(unit) ? 0 : 2;
   const n = new Intl.NumberFormat("es", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }).format(value);
   return `${n} ${unit === "l" ? "L" : unit}`;
 }

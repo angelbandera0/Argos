@@ -11,12 +11,12 @@ describe("stock list logic", () => {
     expect(parseStatus("x")).toBe("todos");
   });
   it("formats quantities and minimums", () => {
-    expect(formatStockQty(1234.5, "lb")).toBe("1.234,500 lb");
+    expect(formatStockQty(1234.5, "lb")).toBe("1.234,50 lb");
     expect(formatStockQty(12, "u")).toBe("12 u");
-    expect(formatStockQty(2, "l")).toBe("2,000 L");
+    expect(formatStockQty(2, "l")).toBe("2,00 L");
     expect(minimumLabel(0, "lb")).toBe("Sin mínimo");
     expect(minimumLabel(null, "lb")).toBe("Sin mínimo");
-    expect(minimumLabel(5, "lb")).toBe("5,000 lb");
+    expect(minimumLabel(5, "lb")).toBe("5,00 lb");
   });
   it("values lots leaving unknown costs aside", () => {
     const v = lotsValue([lot(10, { amount: 2, currencyId: "c" }), lot(10, { amount: 4, currencyId: "c" }), lot(5, null), lot(3)]);

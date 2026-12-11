@@ -44,7 +44,7 @@ export function equivalentLabel(amount: string, factor: number, unit: string): s
 export function costPerPresentationLabel(cost: string, factor: number, name: string, currency: string): string {
   const n = Number(cost.trim().replace(",", "."));
   if (!cost.trim() || !(n >= 0) || !(factor > 0) || !name.trim()) return "";
-  return `= ${new Intl.NumberFormat("es", { maximumFractionDigits: 4 }).format(Math.round(n * factor * 1000) / 1000)} ${currency} por ${name.trim().toLowerCase()}`;
+  return `= ${new Intl.NumberFormat("es", { maximumFractionDigits: 2 }).format(Math.round(n * factor * 1000) / 1000)} ${currency} por ${name.trim().toLowerCase()}`;
 }
 
 const ERRORS: Record<string, string> = {
@@ -139,7 +139,7 @@ export function fromFamilyUnit(value: string, base: string, amount: number, cost
 export const newPresentationContent = (contentQty: number, contentUnit: string, base: string) =>
   toNumber(convertUnits(contentQty, familyUnit(contentUnit, base), base as Unit));
 
-const fmt = (v: number) => new Intl.NumberFormat("es", { maximumFractionDigits: 3 }).format(v);
+const fmt = (v: number) => new Intl.NumberFormat("es", { maximumFractionDigits: 2 }).format(v);
 
 /** Base units per one entered unit: bulk unit, or content of the presentation. 0 when not computable. */
 export function entryFactor(bulk: boolean, unit: string, contentQty: string, base: string): number {

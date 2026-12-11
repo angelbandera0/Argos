@@ -16,7 +16,7 @@ export type LotCurrency = { id: string; code: string };
 export type LotChoice = { picks: LotPick[]; reason: string };
 
 export const lotMoney = (c: PreviewLot["unitCost"], currencies: LotCurrency[]) =>
-  c === undefined ? null : c === null ? "Sin costo conocido" : `${new Intl.NumberFormat("es", { maximumFractionDigits: 4 }).format(c.amount)} ${currencies.find((x) => x.id === c.currencyId)?.code ?? ""}`;
+  c === undefined ? null : c === null ? "Sin costo conocido" : `${new Intl.NumberFormat("es", { maximumFractionDigits: 2 }).format(c.amount)} ${currencies.find((x) => x.id === c.currencyId)?.code ?? ""}`;
 
 /** FIFO preview of a consumption with optional manual lot choice; reports picks/reason on change and the preview when it loads. */
 export function LotPicker({

@@ -70,7 +70,7 @@ export function EntryDialog({
   const showCost = costs && !!config;
   const movement = bulk && unit.startsWith(MOVEMENT_PREFIX) ? config?.units.find((m) => MOVEMENT_PREFIX + m.name === unit) : undefined;
   const movedQty = Number(amount.replace(",", ".")) * (movement?.equivalence ?? 0);
-  const summary = movement ? (movedQty > 0 ? `= ${new Intl.NumberFormat("es", { maximumFractionDigits: 3 }).format(movedQty)} ${baseLabel(base)}` : undefined) : entrySummary(bulk, amount, name, contentQty, contentUnit, base);
+  const summary = movement ? (movedQty > 0 ? `= ${new Intl.NumberFormat("es", { maximumFractionDigits: 2 }).format(movedQty)} ${baseLabel(base)}` : undefined) : entrySummary(bulk, amount, name, contentQty, contentUnit, base);
   const title = kind === "initial" ? "Entrada inicial" : "Entrada directa a tienda";
 
   return (

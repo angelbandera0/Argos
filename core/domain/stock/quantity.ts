@@ -38,5 +38,5 @@ export const isZero = (q: Qty) => q === 0;
 export const isNegative = (q: Qty) => q < 0;
 
 export function format(q: Qty, locale = "es") {
-  return toNumber(q).toLocaleString(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3, useGrouping: "min2" });
+  return toNumber(q).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "min2" });
 }

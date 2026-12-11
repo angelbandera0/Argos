@@ -4,7 +4,7 @@ import { formatStockQty } from "./stock-list-logic";
 export type PresentationRef = { name: string; content: number };
 export type PresentedLot = { remaining: number; presentation: PresentationRef | null };
 
-const plain = (n: number) => new Intl.NumberFormat("es", { maximumFractionDigits: 3 }).format(n);
+const plain = (n: number) => new Intl.NumberFormat("es", { maximumFractionDigits: 2 }).format(n);
 const unitLabel = (u: Unit) => (u === "l" ? "L" : u);
 
 export function pluralName(name: string, n: number) {

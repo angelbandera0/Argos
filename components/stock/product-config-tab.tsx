@@ -31,7 +31,7 @@ export type MinimumRow = { locationId: string; name: string; minimum: number | n
 type Kind = "presentation" | "unit";
 type Editing = { kind: Kind; item: ConfigItem | null } | { minimum: MinimumRow } | null;
 
-const nf = (n: number) => new Intl.NumberFormat("es", { maximumFractionDigits: 3 }).format(n);
+const nf = (n: number) => new Intl.NumberFormat("es", { maximumFractionDigits: 2 }).format(n);
 
 export function ProductConfigTab({
   productId,
